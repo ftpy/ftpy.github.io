@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -21,76 +22,10 @@
             color: #1e293b;
             line-height: 1.6;
             min-height: 100vh;
-            position: relative;
             overflow-x: hidden;
             display: flex;
             flex-direction: column;
             align-items: center;
-        }
-        
-        .fish-background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            z-index: -1;
-            overflow: hidden;
-            pointer-events: none;
-        }
-        
-        .fish {
-            position: absolute;
-            animation: swim 20s linear infinite;
-            will-change: transform;
-            pointer-events: none;
-        }
-        
-        .fish img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            transition: transform 0.3s ease;
-            image-rendering: crisp-edges;
-            image-rendering: -webkit-optimize-contrast;
-        }
-        
-        .fish-small { width: 28px; height: 28px; opacity: 0.65; animation-duration: 15s; }
-        .fish-medium { width: 42px; height: 42px; opacity: 0.7; animation-duration: 24s; }
-        .fish-large { width: 72px; height: 72px; opacity: 0.55; animation-duration: 32s; }
-        .fish-fast { animation-duration: 10s; opacity: 0.8; }
-        .fish-slow { animation-duration: 45s; opacity: 0.45; }
-        .fish-reverse { animation-direction: reverse; }
-        .fish-special { opacity: 0.65; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25)); }
-        
-        @keyframes swim {
-            0% { transform: translateX(-120px) rotate(0deg); }
-            100% { transform: translateX(calc(100vw + 120px)) rotate(360deg); }
-        }
-        .fish-vertical { animation: swimVertical 28s linear infinite; }
-        @keyframes swimVertical {
-            0% { transform: translateY(-120px) rotate(90deg); }
-            100% { transform: translateY(calc(100vh + 120px)) rotate(450deg); }
-        }
-        .fish-diagonal { animation: swimDiagonal 32s linear infinite; }
-        @keyframes swimDiagonal {
-            0% { transform: translate(-120px, -120px) rotate(45deg); }
-            100% { transform: translate(calc(100vw + 120px), calc(100vh + 120px)) rotate(405deg); }
-        }
-        
-        .click-effect {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 1000;
-            opacity: 0.6;
-            animation: ripple 1s ease-out forwards;
-        }
-        @keyframes ripple {
-            0% { transform: scale(0.1); opacity: 0.6; }
-            100% { transform: scale(2.5); opacity: 0; }
         }
         
         .container {
@@ -103,8 +38,7 @@
             align-items: center;
             position: relative;
             z-index: 2;
-            background-color: rgba(245, 248, 255, 0.28);
-            backdrop-filter: blur(1px);
+            background-color: rgba(245, 248, 255, 0.5);
             border-radius: 28px;
             margin-top: 25px;
             margin-bottom: 25px;
@@ -145,7 +79,6 @@
             font-size: 17px;
             margin-bottom: 30px;
             box-shadow: 0 8px 20px rgba(67, 100, 173, 0.25);
-            backdrop-filter: blur(4px);
         }
         
         .category-group {
@@ -190,7 +123,6 @@
         
         .nav-card {
             background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
             border-radius: 28px;
             padding: 28px 18px 22px;
             text-align: center;
@@ -271,7 +203,6 @@
             padding: 25px 30px;
             border-radius: 28px;
             background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
             border: 1px solid rgba(210, 225, 255, 0.6);
             box-shadow: 0 15px 30px -8px rgba(0, 20, 40, 0.12);
             text-align: center;
@@ -303,6 +234,21 @@
             color: #64748b;
         }
         
+        .click-effect {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.6;
+            animation: ripple 1s ease-out forwards;
+        }
+        @keyframes ripple {
+            0% { transform: scale(0.1); opacity: 0.6; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        
         .click-text-effect {
             position: absolute;
             pointer-events: none;
@@ -332,14 +278,16 @@
             .category-title:after { right: -50px; }
         }
         
+        /* 手机端：每行两个卡片 */
         @media (max-width: 768px) {
             .container {
                 padding: 20px 15px 15px;
             }
             
             .nav-grid {
-                grid-template-columns: 1fr;
-                max-width: 480px;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+                max-width: 100%;
                 margin-left: auto;
                 margin-right: auto;
                 width: 100%;
@@ -348,8 +296,21 @@
             .nav-card {
                 width: 100%;
                 max-width: 100%;
-                height: 170px;
+                height: 160px;
+                min-height: 160px;
+                padding: 20px 12px 16px;
                 margin: 0;
+            }
+            
+            .card-icon {
+                font-size: 42px;
+                width: 64px;
+                height: 64px;
+                margin-bottom: 12px;
+            }
+            
+            .nav-title {
+                font-size: 18px;
             }
             
             .category-title:before, .category-title:after {
@@ -360,6 +321,10 @@
                 font-size: 38px;
             }
             
+            .subtitle {
+                font-size: 18px;
+            }
+            
             footer {
                 padding: 0 15px;
                 margin-bottom: 20px;
@@ -367,15 +332,29 @@
             
             .footer-content {
                 padding: 20px 15px;
-                max-width: 480px;
+                max-width: 100%;
                 margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav-card {
+                height: 150px;
+                min-height: 150px;
+                padding: 16px 10px 14px;
+            }
+            .card-icon {
+                font-size: 38px;
+                width: 56px;
+                height: 56px;
+            }
+            .nav-title {
+                font-size: 16px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="fish-background" id="fishBackground"></div>
-    
     <div class="container">
         <header>
             <h1>小鱼导航</h1>
@@ -402,7 +381,7 @@
     <footer>
         <div class="footer-content">
             <p>✨ 向海风许愿，在山海相见 ✨</p>
-            <p>© 2026 罗小鱼 · 灵动导航 | Emoji 图标 · 影视聚合</p>
+            <p>© 2027 罗小鱼 · 灵动导航</p>
         </div>
     </footer>
 
@@ -410,85 +389,19 @@
         (function(){
             "use strict";
 
-            function initFishBackground() {
-                const fishContainer = document.getElementById('fishBackground');
-                const fishUrls = [
-                    'https://img.icons8.com/color/96/fish.png',
-                    'https://img.icons8.com/color/96/clown-fish.png',
-                    'https://img.icons8.com/color/96/koi-fish.png',
-                    'https://img.icons8.com/color/96/dolphin.png',
-                    'https://img.icons8.com/color/96/whale.png',
-                    'https://img.icons8.com/color/96/starfish.png',
-                    'https://img.icons8.com/color/96/seahorse.png',
-                    'https://img.icons8.com/color/96/jellyfish.png',
-                    'https://img.icons8.com/color/96/turtle.png',
-                    'https://img.icons8.com/color/96/crab.png',
-                    'https://img.icons8.com/color/96/octopus.png'
-                ];
-                const fishClasses = ['fish-small','fish-medium','fish-large','fish-fast','fish-slow','fish-reverse','fish-vertical','fish-diagonal'];
-                
-                for (let i = 0; i < 220; i++) {
-                    const fish = document.createElement('div');
-                    fish.className = 'fish';
-                    const img = document.createElement('img');
-                    img.src = fishUrls[Math.floor(Math.random() * fishUrls.length)];
-                    img.alt = 'fish';
-                    img.style.filter = `hue-rotate(${Math.random()*60-30}deg) brightness(${0.9+Math.random()*0.5}) contrast(${1.0+Math.random()*0.4})`;
-                    fish.appendChild(img);
-                    fish.style.top = `${Math.random()*100}vh`;
-                    fish.style.left = `${Math.random()*100}vw`;
-                    fish.style.animationDelay = `-${Math.random()*50}s`;
-                    fish.style.animationDuration = `${8 + Math.random()*45}s`;
-                    const size = 20 + Math.random()*80;
-                    fish.style.width = `${size}px`; fish.style.height = `${size}px`;
-                    fish.style.opacity = `${0.35+Math.random()*0.55}`;
-                    fish.classList.add(fishClasses[Math.floor(Math.random()*fishClasses.length)]);
-                    fishContainer.appendChild(fish);
-                }
-                for (let i=0;i<18;i++) {
-                    const big = document.createElement('div');
-                    big.className = 'fish fish-large fish-special';
-                    const img = document.createElement('img');
-                    img.src = Math.random()>0.5 ? 'https://img.icons8.com/color/96/whale.png' : 'https://img.icons8.com/color/96/dolphin.png';
-                    img.style.filter = `hue-rotate(${Math.random()*30}deg) brightness(1.15)`;
-                    big.appendChild(img);
-                    big.style.top = `${Math.random()*100}vh`; big.style.left = `${Math.random()*100}vw`;
-                    big.style.animationDelay = `-${Math.random()*70}s`;
-                    big.style.width='95px'; big.style.height='95px';
-                    big.style.opacity='0.6';
-                    big.classList.add(Math.random()>0.5?'fish-diagonal':'fish-vertical');
-                    fishContainer.appendChild(big);
-                }
-                for (let i=0;i<30;i++) {
-                    const fast = document.createElement('div');
-                    fast.className = 'fish fish-small fish-fast';
-                    const img = document.createElement('img');
-                    img.src = 'https://img.icons8.com/color/96/clown-fish.png';
-                    img.style.filter = `hue-rotate(${Math.random()*40-20}deg) brightness(1.3)`;
-                    fast.appendChild(img);
-                    fast.style.top = `${Math.random()*100}vh`; fast.style.left = `${Math.random()*100}vw`;
-                    fast.style.width='32px'; fast.style.height='32px'; fast.style.opacity='0.8';
-                    fishContainer.appendChild(fast);
-                }
-            }
-
             const emojiList = [
                 '😊', '😄', '😃', '😀', '😁', '😆', '😅', '🤣', '😂', '🙂',
                 '🙃', '😉', '😌', '😍', '🥰', '😘', '😗', '😙', '😚', '🤗',
-                '🤔', '🤨', '😐', '😑', '😶', '🙄', '😏', '😣', '😥', '😮',
-                '👍',  '👊', '✊', '🤛', '🤜', '🤚', '👋', '🤟', '🤘',
-                '👌', '🤌', '🤏', '✌️', '🤞', '🎮', '📱', '💻', '🖥️', '⌨️',
+                '🤔', '🤨', '😐', '😑', '🙄', '😏', '😣', '😥', '😮',
+                '🤏', '✌️', '🤞', '🎮', '📱', '💻', '🖥️', '⌨️',
                 '🖱️', '🖨️', '📀', '💾', '☁️', '🌐', '📡', '📺', '📻', '🎙️',
-                '🎬', '🎭', '🎪', '🎨', '🎯', '🎲', '🎸', '🎹', '🎺', '🎻',
+                '🎬', '🎪', '🎨', '🎯', '🎲', '🎸', '🎹', '🎺', '🎻',
                 '📚', '📖', '📝', '✏️', '🔖', '🚀', '🛸', '✨', '⭐', '🌟',
                 '🍎', '🍕', '🍔', '🍟', '🌮', '🍦', '🍩', '🍪', '☕', '🍷',
                 '🐶', '🐱', '🦊', '🐼', '🐨', '🐸', '🐧', '🦄', '🐝', '🐞',
-                '❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '💕', '💖',
-                '👾', '🤖', '👽', '💀', '👻', '🎃', '😈', '👹', '👺', '🤡',
                 '⚽', '🏀', '🏈', '⚾', '🎾', '🏐', '🏓', '🏸', '🥊', '🏆',
                 '🔔', '🎵', '🎶', '📢', '📣', '💬', '💭', '🔧', '🔨', '⚒️',
                 '🌲', '🌳', '🌴', '🌵', '🌾', '🌿', '☘️', '🍀', '🌸', '🌼',
-                '🏠', '🏡', '🏢', '🏣', '🏥', '🏦', '🏨', '⛪', '🕌', '🗽'
             ];
             
             function getRandomEmoji() {
@@ -503,19 +416,15 @@
             ];
             const movieLinks = [
                 { title: '影视宝藏', url: 'https://tv.baozangdh.com/' },
-                { title: '可乐影视', url: 'https://www.klyingshi.top/' },
+                { title: '可乐影视', url: 'https://kldaohang.vip/' },
                 { title: '硬核影视', url: 'https://yinghezhinan.com/' },
-                { title: '发现之门', url: 'https://faxianx.com/' },
-                { title: 'kimivod', url: 'https://kimivod.com/' },
-                { title: '极光影视', url: 'https://hellociqryx6e.com/' },
-                { title: '在线之家', url: 'https://www.zxzjys.com/' },
-                { title: '注视影视', url: 'https://gaze.run/' }
+                { title: '发现之门', url: 'https://faxianx.com/' }
             ];
             const downloadLinks = [
                 { title: '变身影视', url: 'https://yinghezhinan.com/ios-app/' },
                 { title: '电影港网', url: 'https://www.dyg55.com/' },
                 { title: '美剧粉', url: 'https://www.mjf2020.com/' },
-                { title: '高清族', url: 'https://www.hdzu.cc/' }
+                { title: '虾传', url: 'https://xiachuan.net/zh' }
             ];
 
             function renderCards(containerId, items) {
@@ -543,8 +452,6 @@
             }
 
             window.addEventListener('load', function() {
-                initFishBackground();
-                
                 renderCards('grid-common', commonLinks);
                 renderCards('grid-movie', movieLinks);
                 renderCards('grid-download', downloadLinks);
@@ -590,20 +497,6 @@
                 document.body.appendChild(textEffect);
                 setTimeout(() => textEffect.remove(), 1400);
             });
-
-            const greetings = ["欢迎来到小鱼导航", "Emoji 图标随心配", "影视聚合·下载无忧", "一个链接，无限可能", "小鱼 · 灵动空间"];
-            let idx = 0;
-            const subtitle = document.getElementById('subtitle');
-            if(subtitle) {
-                subtitle.textContent = greetings[0];
-                setInterval(() => {
-                    idx = (idx + 1) % greetings.length;
-                    subtitle.textContent = greetings[idx];
-                }, 4500);
-            }
-            
-            const taglineEl = document.getElementById('tagline');
-            if(taglineEl) taglineEl.style.display = 'none';
         })();
     </script>
 </body>
